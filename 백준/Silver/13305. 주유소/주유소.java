@@ -21,9 +21,9 @@ public class Main {
             }
         Deque <Integer> stack = new ArrayDeque<>();
         stack.offerFirst(price[0]);
-        int answer = 0;
+        long answer = 0;
         for(int i = 1; i < n; i++){
-            answer += stack.peekLast() * dist[i - 1];
+            answer += (long)stack.peekLast() * (long)dist[i - 1];
             while(!stack.isEmpty() && stack.peekLast() > price[i]){
                 stack.pollLast();
             }
